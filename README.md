@@ -1,6 +1,6 @@
-# kiro-lima-workflow
+# kiro-lima-workflow 🍋‍🟩
 
-`/done`, `/undone` and `/handoff` for Kiro IDE chat sessions, plus a small extension that opens the next session for you when you hand off.
+`/done`, `/undone` and `/handoff` for Kiro IDE chat sessions, plus a small extension that opens the next session for you when you hand off. The goal is to tell finished chats apart at a glance and to move a long chat into a fresh session without copying anything by hand.
 
 - `/done` marks the current session done: its title gets a `✓ ` prefix and its status becomes completed, so finished chats stand out in the Sessions sidebar.
 - `/undone` removes the `✓ `.
@@ -38,15 +38,11 @@ Copy-Item scripts\checks\prompt\10-session-titles.py $env:USERPROFILE\.kiro\scri
 
 Without it, the skills read `session.json` themselves.
 
-## How the launcher works
+## Launcher limits
 
-Kiro has no API for extensions to start a chat, so the launcher calls internal, undocumented commands from the Kiro agent extension:
-
-1. `kiro.agentModels.setLastSelectedModel` with the old session's `modelId` (read from its `session.json`), so the new session uses the same model.
-2. `kiroAgent.sessions.create`, then `kiroAgent.viewSession`.
-3. `kiroAgent.sessions.sendPrompt` with `Continue from the handoff at <file>`.
-
-Each handoff file is claimed in the extension's global storage, so only one window launches it; the same file can be resent after an hour. Effort level isn't copied: Kiro has no command to set it ([kirodotdev/Kiro#12806](https://github.com/kirodotdev/Kiro/issues/12806)). These commands can change in any Kiro release.
+- Only one window launches each handoff file; the same file can be resent after an hour.
+- The new session gets the old session's model but not its effort level, because Kiro has no command to set it ([kirodotdev/Kiro#12806](https://github.com/kirodotdev/Kiro/issues/12806)).
+- The launcher uses undocumented Kiro commands (`kiro.agentModels.setLastSelectedModel`, `kiroAgent.sessions.create`, `kiroAgent.sessions.sendPrompt`), which can change in any Kiro release.
 
 Log: **Output** panel > **Handoff Launcher**.
 
