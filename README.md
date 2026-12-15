@@ -2,9 +2,14 @@
 
 `/done`, `/undone` and `/handoff` for Kiro IDE chat sessions, plus a small extension that opens the next session for you when you hand off. The goal is to tell finished chats apart at a glance and to move a long chat into a fresh session without copying anything by hand.
 
-- `/done` marks the current session done: its title gets a `✓ ` prefix and its status becomes completed, so finished chats stand out in the Sessions sidebar.
-- `/undone` removes the `✓ `.
-- `/handoff` writes the conversation's state to `%TEMP%\kiro-handoffs\<slug>.md` and marks the session done. The handoff auto-start extension then starts a new session in the same workspace with the same model and sends it `Continue from the handoff at <file>`. The new session titles itself `→ <old title>`.
+## Features
+
+- Mark Kiro chat sessions as done in the Sessions sidebar and Agent Focus: `/done` adds a `✓ ` prefix to the session title and sets its status to completed. Generic titles like "Debug Recurring Issue" are replaced with a short description of what the chat did.
+- Undo it with `/undone`, which removes the `✓ `.
+- Hand off a long chat to a new session when the context window fills up: `/handoff` writes a handoff summary to `%TEMP%\kiro-handoffs\<slug>.md` and marks the old session done.
+- Continue automatically in a new chat: the handoff auto-start extension opens a new session in the same project with the same model and sends it `Continue from the handoff at <file>`, so you don't copy and paste anything.
+- See where a session came from: the new session titles itself `→ <old title>`.
+- Works with several Kiro windows and Agent Focus open: only the window whose folder matches the handoff starts the new session.
 
 ## Contents
 
