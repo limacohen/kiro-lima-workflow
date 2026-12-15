@@ -4,7 +4,7 @@
 /done and /handoff get a [done] line with the update_session_information call that marks the
 session done ("✓ <title>", status completed), computed from session.json so the agent doesn't
 have to read it. /done then stops the later prompt checks. "Continue from the handoff at
-<file>.md", the handoff launcher's prompt, gets a [handoff] line titling the new session
+<file>.md", the handoff auto-start extension's prompt, gets a [handoff] line titling the new session
 "→ <heading>" from the handoff file's first "# " heading.
 """
 

@@ -1,6 +1,6 @@
 {
-  "name": "kiro-handoff-launcher",
-  "displayName": "Kiro Handoff Launcher",
+  "name": "kiro-handoff-auto-start",
+  "displayName": "Kiro Handoff Auto-Start",
   "description": "Starts a new Kiro chat session for each handoff saved to %TEMP%\\kiro-handoffs whose Workspace line matches this window's folder.",
   "version": "1.2.0",
   "publisher": "local",

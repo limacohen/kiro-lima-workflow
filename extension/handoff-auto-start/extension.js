@@ -54,7 +54,7 @@ function activate(context) {
   const folders = (vscode.workspace.workspaceFolders || []).map((folder) => normalizePath(folder.uri.fsPath));
   if (folders.length === 0) return;
 
-  const log = vscode.window.createOutputChannel('Handoff Launcher', { log: true });
+  const log = vscode.window.createOutputChannel('Handoff Auto-Start', { log: true });
   const claimsDir = path.join(context.globalStorageUri.fsPath, 'sent');
   const startedAt = Date.now();
   const attempted = new Map();
